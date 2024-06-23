@@ -1,5 +1,3 @@
-* SwayIPC Info Module
-
 The =swayipc info= module provides various functions to retrieve information from Sway. This module utilizes the Sway IPC protocol to query Sway for different types of information such as workspaces, outputs, tree structure, and more.
 
 Note: import =ice-9= =pretty-print= to print the records in a nice format.
@@ -24,7 +22,7 @@ Ensure that you import any needed package before issuing the below commands in =
       (pretty-print workspaces))
 #+END_SRC
 
-** sway-get-workspaces
+* sway-get-workspaces
 
 - *Description*: Retrieves the list of workspaces.
 - *Parameters*: None
@@ -45,7 +43,7 @@ Ensure that you import any needed package before issuing the below commands in =
  #<<sway-workspace> num: 39 name: "39-media" visible: #f focused: #f urgent: #f rect: #<<sway-rect> x: 3850 y: 10 width: 1900 height: 1060> output: "DP-2">)
 #+END_SRC
 
-** sway-get-outputs
+* sway-get-outputs
 
 - *Description*: Retrieves the list of outputs.
 - *Parameters*: None
@@ -64,7 +62,7 @@ Ensure that you import any needed package before issuing the below commands in =
  #<<sway-output> name: "HDMI-A-2" make: "Acer Technologies" model: "ED242QR A" serial: "TBDAA0023900" active: #t primary: #f scale: 1 subpixel-hinting: "unknown" transform: "normal" current-workspace: "19-development" modes: () current-mode: #<<sway-mode> picture-aspect-ratio: "none" refresh: 120192 height: 1080 width: 1920>>)
 #+END_SRC
 
-** sway-get-tree
+* sway-get-tree
 
 - *Description*: Retrieves a representation of the tree.
 - *Parameters*: None
@@ -82,7 +80,7 @@ Ensure that you import any needed package before issuing the below commands in =
 #<<sway-tree> id: 1 name: "root" type: "root" border: "none" current-border-width: 0 layout: "splith" orientation: "horizontal" percent: null rect: #<<sway-rect> x: 0 y: 0 width: 5760 height: 1080> window-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> deco-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> geometry: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> urgent: #f sticky: #f marks: #() focused: #f focus: #(574 575 7) nodes: () floating-nodes: () representation: #<unspecified> fullscreen-mode: 0 app-id: #<unspecified> pid: #<unspecified> visible: #<unspecified> shell: #<unspecified> inhibit-idle: #<unspecified> idle-inhibitors: #<unspecified> window: null window-properties: #<unspecified>>
 #+END_SRC
 
-** sway-get-marks
+* sway-get-marks
 
 - *Description*: Retrieves the currently set marks.
 - *Parameters*: None
@@ -99,7 +97,7 @@ Ensure that you import any needed package before issuing the below commands in =
 #+BEGIN_SRC scheme
 #+END_SRC
 
-** sway-get-bars
+* sway-get-bars
 
 - *Description*: Retrieves the list of configured bar IDs.
 - *Parameters*: None
@@ -117,7 +115,7 @@ Ensure that you import any needed package before issuing the below commands in =
 ("bar-0")
 #+END_SRC
 
-** sway-get-bar-config
+* sway-get-bar-config
 
 - *Description*: Retrieves the configuration associated with the specified bar ID.
 - *Parameters*:
@@ -136,7 +134,7 @@ Ensure that you import any needed package before issuing the below commands in =
 #<<sway-bar-config> id: "bar-0" mode: "dock" position: "top" status-command: "i3blocks" font: "Iosevka SS14 12" workspace-buttons: #t workspace-min-width: 0 binding-mode-indicator: #<unspecified> verbose: #f colors: #<<sway-bar-color> background: "#323232ff" status-line: "#c6a0f6ff" separator: "#b8c0e0ff" focused-background: "#323232ff" focused-statusline: "#c6a0f6ff" focused-separator: "#b8c0e0ff" focused-workspace-text: "#c6a0f6ff" focused-workspace-background: "#323232ff" focused-workspace-border: "#323232ff" active-workspace-text: "#c6a0f6ff" active-workspace-background: "#323232ff" active-workspace-border: "#323232ff" inactive-workspace-text: "#cad3f5ff" inactive-workspace-background: "#32323200" inactive-workspace-border: "#323232ff" urgent-workspace-text: "#ed8796ff" urgent-workspace-background: "#323232ff" urgent-workspace-border: "#323232ff" binding-mode-text: "#ed8796ff" binding-mode-background: "#323232ff" binding-mode-border: "#323232ff"> gaps: #<<sway-bar-gap> top: 5 right: 5 bottom: 5 left: 5> bar-height: 0 status-padding: 1 status-edge-padding: 3>
 #+END_SRC
 
-** sway-get-version
+* sway-get-version
 
 - *Description*: Retrieves version information about the Sway process.
 - *Parameters*: None
@@ -154,7 +152,7 @@ Ensure that you import any needed package before issuing the below commands in =
 #<<sway-version> major: 1 minor: 9 patch: 0 human-readable: "1.9" loaded-config-file-name: "/home/ebeem/.config/sway/config">
 #+END_SRC
 
-** sway-get-binding-modes
+* sway-get-binding-modes
 
 - *Description*: Retrieves the list of binding modes currently configured.
 - *Parameters*: None
@@ -178,7 +176,7 @@ Ensure that you import any needed package before issuing the below commands in =
  "Window")
 #+END_SRC
 
-** sway-get-config
+* sway-get-config
 
 - *Description*: Retrieves the current Sway configuration.
 - *Parameters*: None
@@ -196,7 +194,7 @@ Ensure that you import any needed package before issuing the below commands in =
 #<<sway-config> config: "include /etc/sway/config.d/*\nexec \"waybar\"\nexec_always \"pkill -f '.*guile.*sway/init.scm'\"\nexec_always \"sleep 1 && ~/.config/sway/init.scm\"\n\n# # Logo key. Use Mod1 for Alt.\nset $mod Mod4\nset $term alacaritty\nbindsym $mod+t exec $term\n">
 #+END_SRC
 
-** sway-get-binding-state
+* sway-get-binding-state
 
 - *Description*: Returns the currently active binding mode.
 - *Parameters*: None
@@ -214,7 +212,7 @@ Ensure that you import any needed package before issuing the below commands in =
 #<<sway-binding-state> name: "default">
 #+END_SRC
 
-** sway-get-inputs
+* sway-get-inputs
 
 - *Description*: Retrieves a list of the input devices currently available.
 - *Parameters*: None
@@ -234,7 +232,7 @@ Ensure that you import any needed package before issuing the below commands in =
  #<<sway-input> identifier: "0:1:Power_Button" name: "Power Button" vendor: 0 product: 1 type: "keyboard" xkb-active-layout-name: "English (US)" xkb-layout-names: #("English (US)") scroll-factor: #<unspecified> libinput: #<unspecified>>)
 #+END_SRC
 
-** sway-get-seats
+* sway-get-seats
 
 - *Description*: Retrieves a list of the seats currently configured.
 - *Parameters*: None

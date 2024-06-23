@@ -1,0 +1,342 @@
+The =swayipc events= module provides various functions to subscribe to events from Sway. This module utilizes the Sway IPC protocol to subscribe to different types of events such as workspace changes, output updates, and more.
+
+** Subscribing to Events
+Sway does not notify you of all events by default; you need to subscribe to each event individually. Alternatively, you can use the helper function =sway-subscribe-all= to subscribe to all events at once. After subscribing to an event, any function linked to the event hook will receive notifications about the changes.
+
+*** sway-subscribe-workspace-event
+
+- *Description*: Sent whenever an event involving a workspace occurs, such as the initialization of a new workspace or a different workspace gaining focus.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-workspace-event)
+#+END_SRC
+
+*** sway-subscribe-output-event
+
+- *Description*: Sent when outputs are updated.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-output-event)
+#+END_SRC
+
+*** sway-subscribe-binding-mode-event
+
+- *Description*: Sent whenever the binding mode changes.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-binding-mode-event)
+#+END_SRC
+
+*** sway-subscribe-window-event
+
+- *Description*: Sent whenever an event involving a view occurs, such as being reparented, focused, or closed.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-window-event)
+#+END_SRC
+
+*** sway-subscribe-barconfig-update-event
+
+- *Description*: Sent whenever a bar config changes.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-barconfig-update-event)
+#+END_SRC
+
+*** sway-subscribe-binding-event
+
+- *Description*: Sent when a configured binding is executed.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-binding-event)
+#+END_SRC
+
+*** sway-subscribe-shutdown-event
+
+- *Description*: Sent when the IPC shuts down because Sway is exiting.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-shutdown-event)
+#+END_SRC
+
+*** sway-subscribe-tick-event
+
+- *Description*: Sent when an IPC client sends a SEND_TICK message.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-tick-event)
+#+END_SRC
+
+*** sway-subscribe-bar-state-event
+
+- *Description*: Sent when the visibility of a bar should change due to a modifier.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-bar-state-event)
+#+END_SRC
+
+*** sway-subscribe-input-event
+
+- *Description*: Sent when something related to input devices changes.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-input-event)
+#+END_SRC
+
+*** sway-subscribe-all
+
+- *Description*: Subscribes to all available events.
+- *Parameters*: None
+- *Returns*: A tick record.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-subscribe-all)
+#+END_SRC
+
+
+
+** Hooks
+
+When you subscribe to an event, it will activate all the attached hooks whenever necessary.
+
+*** sway-workspace-hook
+
+- *Description*: Emitted on workspace change.
+- *Parameters*:
+  - arg1: sway-workspace-event.
+
+- Example
+#+BEGIN_SRC scheme
+(define (workspace-changed event)
+  (display "workspace-changed\n")
+  (pretty-print event))
+
+(add-hook! sway-workspace-hook workspace-changed)
+#+END_SRC
+
+- Output
+
+#+BEGIN_SRC scheme
+#<<sway-workspace-event> change: "focus" old: #<<sway-tree> id: 521 name: "38-development" type: "workspace" border: "none" current-border-width: 0 layout: "splith" orientation: "horizontal" percent: null rect: #<<sway-rect> x: 3850 y: 10 width: 1900 height: 1060> window-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> deco-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> geometry: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> urgent: #f sticky: #f marks: #() focused: #f focus: #(523) nodes: (#<<sway-tree> id: 523 name: "Sway Events.org" type: "con" border: "pixel" current-border-width: 3 layout: "none" orientation: "none" percent: 1 rect: #<<sway-rect> x: 3850 y: 10 width: 1900 height: 1060> window-rect: #<<sway-rect> x: 3 y: 3 width: 1894 height: 1054> deco-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> geometry: #<<sway-rect> x: 0 y: 0 width: 802 height: 936> urgent: #f sticky: #f marks: #() focused: #f focus: #() nodes: () floating-nodes: () representation: #<unspecified> fullscreen-mode: 0 app-id: null pid: 167363 visible: #t shell: "xwayland" inhibit-idle: #f idle-inhibitors: (("application" . "none") ("user" . "none")) window: 4199578 window-properties: #<<sway-window-property> class: "Emacs" instance: "emacs" title: "Sway Events.org" transient-for: null>>) floating-nodes: () representation: "H[Emacs]" fullscreen-mode: 1 app-id: #<unspecified> pid: #<unspecified> visible: #<unspecified> shell: #<unspecified> inhibit-idle: #<unspecified> idle-inhibitors: #<unspecified> window: null window-properties: #<unspecified>> current: #<<sway-tree> id: 646 name: "28-development" type: "workspace" border: "none" current-border-width: 0 layout: "splith" orientation: "horizontal" percent: null rect: #<<sway-rect> x: 1930 y: 50 width: 1900 height: 1020> window-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> deco-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> geometry: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> urgent: #f sticky: #f marks: #() focused: #f focus: #(513) nodes: (#<<sway-tree> id: 513 name: "example.scm" type: "con" border: "pixel" current-border-width: 3 layout: "none" orientation: "none" percent: 1 rect: #<<sway-rect> x: 1930 y: 50 width: 1900 height: 1020> window-rect: #<<sway-rect> x: 3 y: 3 width: 1894 height: 1014> deco-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> geometry: #<<sway-rect> x: 0 y: 0 width: 642 height: 648> urgent: #f sticky: #f marks: #() focused: #t focus: #() nodes: () floating-nodes: () representation: #<unspecified> fullscreen-mode: 0 app-id: null pid: 167363 visible: #t shell: "xwayland" inhibit-idle: #f idle-inhibitors: (("application" . "none") ("user" . "none")) window: 4194477 window-properties: #<<sway-window-property> class: "Emacs" instance: "emacs" title: "example.scm" transient-for: null>>) floating-nodes: () representation: "H[Emacs]" fullscreen-mode: 1 app-id: #<unspecified> pid: #<unspecified> visible: #<unspecified> shell: #<unspecified> inhibit-idle: #<unspecified> idle-inhibitors: #<unspecified> window: null window-properties: #<unspecified>>>
+#+END_SRC
+
+*** sway-output-hook
+
+- *Description*: Emitted on output change.
+- *Parameters*:
+  - arg1: sway-output-event.
+
+- Example
+#+BEGIN_SRC scheme
+(define (output-changed event)
+  (display "output-changed\n")
+  (pretty-print event))
+
+(add-hook! sway-output-hook output-changed)
+#+END_SRC
+
+- Output
+
+#+BEGIN_SRC scheme
+
+#+END_SRC
+
+*** sway-mode-hook
+
+- *Description*: Emitted on mode change.
+- *Parameters*:
+  - arg1: sway-mode-event.
+
+- Example
+#+BEGIN_SRC scheme
+(define (mode-changed event)
+  (display "mode-changed\n")
+  (pretty-print event))
+
+(add-hook! sway-mode-hook mode-changed)
+#+END_SRC
+
+- Output
+
+#+BEGIN_SRC scheme
+
+#+END_SRC
+
+*** sway-window-hook
+
+- *Description*: Emitted on window change.
+- *Parameters*:
+  - arg1: sway-window-event.
+
+- Example
+#+BEGIN_SRC scheme
+(define (window-changed event)
+  (display "window-changed\n")
+  (pretty-print event))
+
+(add-hook! sway-window-hook window-changed)
+#+END_SRC
+
+- Output
+
+#+BEGIN_SRC scheme
+#<<sway-window-event> change: "focus" container: #<<sway-tree> id: 522 name: "*eshell*" type: "con" border: "pixel" current-border-width: 3 layout: "none" orientation: "none" percent: 1 rect: #<<sway-rect> x: 10 y: 10 width: 1900 height: 1060> window-rect: #<<sway-rect> x: 3 y: 3 width: 1894 height: 1054> deco-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> geometry: #<<sway-rect> x: 0 y: 0 width: 802 height: 936> urgent: #f sticky: #f marks: #() focused: #t focus: #() nodes: () floating-nodes: () representation: #<unspecified> fullscreen-mode: 0 app-id: null pid: 167363 visible: #t shell: "xwayland" inhibit-idle: #f idle-inhibitors: (("application" . "none") ("user" . "none")) window: 4197439 window-properties: #<<sway-window-property> class: "Emacs" instance: "emacs" title: "*eshell*" transient-for: null>>>
+
+#+END_SRC
+
+*** sway-binding-hook
+
+- *Description*: Emitted on binding change.
+- *Parameters*:
+  - arg1: sway-binding-event.
+
+- Example
+#+BEGIN_SRC scheme
+(define (binding-changed event)
+  (display "binding-changed\n")
+  (pretty-print event))
+
+(add-hook! sway-binding-hook binding-changed)
+#+END_SRC
+
+- Output
+
+#+BEGIN_SRC scheme
+#<<sway-binding-event> change: "run" binding: #<<sway-binding-event-binding> command: "nop /general 28737761792d666f6375732d636f6e7461696e657220535741592d444952454354494f4e2d4c45465429" event-state-mask: #("Mod4") input-code: 0 sybmol: #<unspecified> input-type: "keyboard">>
+#+END_SRC
+
+*** sway-bar-config-hook
+
+- *Description*: Emitted on bar config change.
+- *Parameters*:
+  - arg1: sway-bar-config-event.
+
+- Example
+#+BEGIN_SRC scheme
+(define (bar-config-changed event)
+  (display "bar-config-changed\n")
+  (pretty-print event))
+
+(add-hook! sway-bar-config-hook bar-config-changed)
+#+END_SRC
+
+- Output
+
+#+BEGIN_SRC scheme
+
+#+END_SRC
+
+*** sway-shutdown-hook
+
+- *Description*: Emitted on shutdown change.
+- *Parameters*:
+  - arg1: sway-shutdown-event.
+
+- Example
+#+BEGIN_SRC scheme
+(define (shutdown-changed event)
+  (display "shutdown-changed\n")
+  (pretty-print event))
+
+(add-hook! sway-shutdown-hook shutdown-changed)
+#+END_SRC
+
+- Output
+
+#+BEGIN_SRC scheme
+
+#+END_SRC
+
+*** sway-tick-hook
+
+- *Description*: Emitted on tick change.
+- *Parameters*:
+  - arg1: sway-tick-event.
+
+- Example
+#+BEGIN_SRC scheme
+(define (tick-changed event)
+  (display "tick-changed\n")
+  (pretty-print event))
+
+(add-hook! sway-tick-hook tick-changed)
+#+END_SRC
+
+- Output
+
+#+BEGIN_SRC scheme
+#<<sway-tick-event> first: #t paylaod: #<unspecified>>
+#+END_SRC
+
+*** sway-bar-state-update-hook
+
+- *Description*: Emitted on bar state update change.
+- *Parameters*:
+  - arg1: sway-bar-state-update-event.
+
+- Example
+#+BEGIN_SRC scheme
+(define (bar-state-update-changed event)
+  (display "bar-state-update-changed\n")
+  (pretty-print event))
+
+(add-hook! sway-bar-state-update-hook bar-state-update-changed)
+#+END_SRC
+
+- Output
+
+#+BEGIN_SRC scheme
+
+#+END_SRC
+
+*** sway-input-hook
+
+- *Description*: Emitted on input change.
+- *Parameters*:
+  - arg1: sway-input-event.
+
+- Example
+#+BEGIN_SRC scheme
+(define (input-changed event)
+  (display "input-changed\n")
+  (pretty-print event))
+
+(add-hook! sway-input-hook input-changed)
+#+END_SRC
+
+- Output
+
+#+BEGIN_SRC scheme
+
+#+END_SRC
