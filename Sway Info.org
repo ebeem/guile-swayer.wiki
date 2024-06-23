@@ -60,8 +60,8 @@ Ensure that you import any needed package before issuing the below commands in =
 
 - Output
 #+BEGIN_SRC scheme
-  (#<<sway-output> name: "HDMI-A-1" make: "Acer Technologies" model: "ED242QR A" serial: "TBDAA0023900" active: #t primary: #f scale: 1 subpixel-hinting: "unknown" transform: "normal" current-workspace: "18-development" modes: () current-mode: #<<sway-mode> picture-aspect-ratio: "none" refresh: 120192 height: 1080 width: 1920>>)
-(#<<sway-output> name: "HDMI-A-2" make: "Acer Technologies" model: "ED242QR A" serial: "TBDAA0023900" active: #t primary: #f scale: 1 subpixel-hinting: "unknown" transform: "normal" current-workspace: "19-development" modes: () current-mode: #<<sway-mode> picture-aspect-ratio: "none" refresh: 120192 height: 1080 width: 1920>>)
+(#<<sway-output> name: "HDMI-A-1" make: "Acer Technologies" model: "ED242QR A" serial: "TBDAA0023900" active: #t primary: #f scale: 1 subpixel-hinting: "unknown" transform: "normal" current-workspace: "18-development" modes: () current-mode: #<<sway-mode> picture-aspect-ratio: "none" refresh: 120192 height: 1080 width: 1920>>
+ #<<sway-output> name: "HDMI-A-2" make: "Acer Technologies" model: "ED242QR A" serial: "TBDAA0023900" active: #t primary: #f scale: 1 subpixel-hinting: "unknown" transform: "normal" current-workspace: "19-development" modes: () current-mode: #<<sway-mode> picture-aspect-ratio: "none" refresh: 120192 height: 1080 width: 1920>>)
 #+END_SRC
 
 ** sway-get-tree
@@ -88,12 +88,15 @@ Ensure that you import any needed package before issuing the below commands in =
 - *Parameters*: None
 - *Returns*: A list of marks.
 
+- Example
 #+BEGIN_SRC scheme
-(define (sway-get-marks)
-  "Retrieve the currently set marks."
-  (vector->list
-     (json-string->scm
-      (sway-send-query SWAY-MSG-ID-GET-MARKS ""))))
+(let ((marks (sway-get-marks)))
+  (display "output record from function sway-get-marks:\n")
+  (pretty-print marks))
+#+END_SRC
+
+- Output [TODO]
+#+BEGIN_SRC scheme
 #+END_SRC
 
 ** sway-get-bars
@@ -102,12 +105,16 @@ Ensure that you import any needed package before issuing the below commands in =
 - *Parameters*: None
 - *Returns*: A list of bar IDs.
 
+- Example
 #+BEGIN_SRC scheme
-(define (sway-get-bars)
-  "Retrieves the list of configured bar IDs."
-  (vector->list
-     (json-string->scm
-      (sway-send-query SWAY-MSG-ID-GET-BAR-CONFIG ""))))
+(let ((bars (sway-get-bars)))
+  (display "output record from function sway-get-bars:\n")
+  (pretty-print bars))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+("bar-0")
 #+END_SRC
 
 ** sway-get-bar-config
@@ -117,10 +124,16 @@ Ensure that you import any needed package before issuing the below commands in =
   - bar-id: The ID of the bar (string).
 - *Returns*: A bar configuration record.
 
+- Example
 #+BEGIN_SRC scheme
-(define (sway-get-bar-config bar-id)
-  "Retrieves the config associated with the specified bar ID."
-  (json->sway-bar-config (sway-send-query SWAY-MSG-ID-GET-BAR-CONFIG bar-id)))
+(let ((bar-config (sway-get-bar-config "bar-0")))
+  (display "output record from function sway-get-bar-config:\n")
+  (pretty-print bar-config))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+#<<sway-bar-config> id: "bar-0" mode: "dock" position: "top" status-command: "i3blocks" font: "Iosevka SS14 12" workspace-buttons: #t workspace-min-width: 0 binding-mode-indicator: #<unspecified> verbose: #f colors: #<<sway-bar-color> background: "#323232ff" status-line: "#c6a0f6ff" separator: "#b8c0e0ff" focused-background: "#323232ff" focused-statusline: "#c6a0f6ff" focused-separator: "#b8c0e0ff" focused-workspace-text: "#c6a0f6ff" focused-workspace-background: "#323232ff" focused-workspace-border: "#323232ff" active-workspace-text: "#c6a0f6ff" active-workspace-background: "#323232ff" active-workspace-border: "#323232ff" inactive-workspace-text: "#cad3f5ff" inactive-workspace-background: "#32323200" inactive-workspace-border: "#323232ff" urgent-workspace-text: "#ed8796ff" urgent-workspace-background: "#323232ff" urgent-workspace-border: "#323232ff" binding-mode-text: "#ed8796ff" binding-mode-background: "#323232ff" binding-mode-border: "#323232ff"> gaps: #<<sway-bar-gap> top: 5 right: 5 bottom: 5 left: 5> bar-height: 0 status-padding: 1 status-edge-padding: 3>
 #+END_SRC
 
 ** sway-get-version
@@ -129,10 +142,16 @@ Ensure that you import any needed package before issuing the below commands in =
 - *Parameters*: None
 - *Returns*: A version record.
 
+- Example
 #+BEGIN_SRC scheme
-(define (sway-get-version)
-  "Retrieve version information about the Sway process."
-  (json->sway-version (sway-send-query SWAY-MSG-ID-GET-VERSION "")))
+(let ((version (sway-get-version)))
+  (display "output record from function sway-get-version:\n")
+  (pretty-print version))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+#<<sway-version> major: 1 minor: 9 patch: 0 human-readable: "1.9" loaded-config-file-name: "/home/ebeem/.config/sway/config">
 #+END_SRC
 
 ** sway-get-binding-modes
@@ -141,12 +160,22 @@ Ensure that you import any needed package before issuing the below commands in =
 - *Parameters*: None
 - *Returns*: A list of binding modes.
 
+- Example
 #+BEGIN_SRC scheme
-(define (sway-get-binding-modes)
-  "Retrieve the list of binding modes currently configured."
-  (vector->list
-     (json-string->scm
-      (sway-send-query SWAY-MSG-ID-GET-BINDING-MODES ""))))
+(let ((binding-modes (sway-get-binding-modes)))
+  (display "output record from function sway-get-binding-modes:\n")
+  (pretty-print binding-modes))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+("default"
+ "Leader"
+ "Rofi"
+ "Screenshot"
+ "DelayedScreenshot"
+ "Session"
+ "Window")
 #+END_SRC
 
 ** sway-get-config
@@ -155,10 +184,16 @@ Ensure that you import any needed package before issuing the below commands in =
 - *Parameters*: None
 - *Returns*: A configuration record.
 
+- Example
 #+BEGIN_SRC scheme
-(define (sway-get-config)
-  "Retrieve the current Sway configuration."
-  (json->sway-config (sway-send-query SWAY-MSG-ID-GET-CONFIG "")))
+(let ((config (sway-get-config)))
+  (display "output record from function sway-get-config:\n")
+  (pretty-print config))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+#<<sway-config> config: "include /etc/sway/config.d/*\nexec \"waybar\"\nexec_always \"pkill -f '.*guile.*sway/init.scm'\"\nexec_always \"sleep 1 && ~/.config/sway/init.scm\"\n\n# # Logo key. Use Mod1 for Alt.\nset $mod Mod4\nset $term alacaritty\nbindsym $mod+t exec $term\n">
 #+END_SRC
 
 ** sway-get-binding-state
@@ -167,10 +202,16 @@ Ensure that you import any needed package before issuing the below commands in =
 - *Parameters*: None
 - *Returns*: A binding state record.
 
+- Example
 #+BEGIN_SRC scheme
-(define (sway-get-binding-state)
-  "Returns the currently active binding mode."
-  (json->sway-binding-state (sway-send-query SWAY-MSG-ID-GET-BINDING-STATE "")))
+(let ((binding-state (sway-get-binding-state)))
+  (display "output record from function sway-get-binding-state:\n")
+  (pretty-print binding-state))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+#<<sway-binding-state> name: "default">
 #+END_SRC
 
 ** sway-get-inputs
@@ -179,15 +220,18 @@ Ensure that you import any needed package before issuing the below commands in =
 - *Parameters*: None
 - *Returns*: A list of input device records.
 
+- Example
 #+BEGIN_SRC scheme
-(define (sway-get-inputs)
-  "Retrieve a list of the input devices currently available."
-  (map
-      (lambda (input)
-        (scm->sway-input input))
-      (vector->list
-      (json-string->scm
-        (sway-send-query SWAY-MSG-ID-GET-INPUTS "")))))
+(let ((inputs (sway-get-inputs)))
+  (display "output record from function sway-get-inputs:\n")
+  (pretty-print inputs))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+(#<<sway-input> identifier: "6940:6957:ckb1:_Corsair_Gaming_K95_RGB_PLATINUM_Keyboard_vM" name: "ckb1: Corsair Gaming K95 RGB PLATINUM Keyboard vM" vendor: 6940 product: 6957 type: "pointer" xkb-active-layout-name: #<unspecified> xkb-layout-names: #<unspecified> scroll-factor: 1 libinput: #<unspecified>>
+ #<<sway-input> identifier: "0:1:Power_Button" name: "Power Button" vendor: 0 product: 1 type: "keyboard" xkb-active-layout-name: "English (US)" xkb-layout-names: #("English (US)") scroll-factor: #<unspecified> libinput: #<unspecified>>
+ #<<sway-input> identifier: "0:1:Power_Button" name: "Power Button" vendor: 0 product: 1 type: "keyboard" xkb-active-layout-name: "English (US)" xkb-layout-names: #("English (US)") scroll-factor: #<unspecified> libinput: #<unspecified>>)
 #+END_SRC
 
 ** sway-get-seats
@@ -196,13 +240,14 @@ Ensure that you import any needed package before issuing the below commands in =
 - *Parameters*: None
 - *Returns*: A list of seat records.
 
+- Example
 #+BEGIN_SRC scheme
-(define (sway-get-seats)
-  "Retrieve a list of the seats currently configured."
-  (map
-      (lambda (seat)
-        (scm->sway-seat seat))
-      (vector->list
-      (json-string->scm
-        (sway-send-query SWAY-MSG-ID-GET-SEATS "")))))
+(let ((seats (sway-get-seats)))
+  (display "output record from function sway-get-seats:\n")
+  (pretty-print seats))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+(#<<sway-seat> name: "seat0" capabilities: 3 focus: 513 devices: (#<<sway-input> identifier: "6940:6957:ckb1:_Corsair_Gaming_K95_RGB_PLATINUM_Keyboard_vM" name: "ckb1: Corsair Gaming K95 RGB PLATINUM Keyboard vM" vendor: 6940 product: 6957 type: "pointer" xkb-active-layout-name: #<unspecified> xkb-layout-names: #<unspecified> scroll-factor: 1 libinput: #<unspecified>>)>)
 #+END_SRC
