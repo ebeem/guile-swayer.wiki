@@ -1,0 +1,208 @@
+* SwayIPC Info Module
+
+The =swayipc info= module provides various functions to retrieve information from Sway. This module utilizes the Sway IPC protocol to query Sway for different types of information such as workspaces, outputs, tree structure, and more.
+
+Note: import =ice-9= =pretty-print= to print the records in a nice format.
+All the examples below will use =pretty-print= to enhance the readability.
+Ensure that you import any needed package before issuing the below commands in =REPL= or new file.
+
+#+BEGIN_SRC scheme
+  (use-modules (oop goops)
+               (srfi srfi-18)
+               (modules workspace-groups)
+               (modules workspace-grid)
+               (ice-9 pretty-print)
+               (swayipc connection)
+               (swayipc records)
+               (swayipc info)
+               (swayipc events)
+               (swayipc dispatcher))
+
+    ;; your code here
+    (let ((workspaces (sway-get-workspaces)))
+      (display "output record from function sway-get-workspaces:\n")
+      (pretty-print workspaces))
+#+END_SRC
+
+** sway-get-workspaces
+
+- *Description*: Retrieves the list of workspaces.
+- *Parameters*: None
+- *Returns*: A list of workspace records.
+
+- Example
+#+BEGIN_SRC scheme
+(let ((workspaces (sway-get-workspaces)))
+  (display "output record from function sway-get-workspaces:\n")
+  (pretty-print workspaces))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+(#<<sway-workspace> num: 2 name: "2" visible: #f focused: #f urgent: #f rect: #<<sway-rect> x: 0 y: 0 width: 1920 height: 1080> output: "HDMI-A-2">
+ #<<sway-workspace> num: 11 name: "11-browser" visible: #f focused: #f urgent: #f rect: #<<sway-rect> x: 10 y: 10 width: 1900 height: 1060> output: "HDMI-A-2">
+ #<<sway-workspace> num: 14 name: "14-communication" visible: #f focused: #f urgent: #f rect: #<<sway-rect> x: 10 y: 10 width: 1900 height: 1060> output: "HDMI-A-2">
+ #<<sway-workspace> num: 39 name: "39-media" visible: #f focused: #f urgent: #f rect: #<<sway-rect> x: 3850 y: 10 width: 1900 height: 1060> output: "DP-2">)
+#+END_SRC
+
+** sway-get-outputs
+
+- *Description*: Retrieves the list of outputs.
+- *Parameters*: None
+- *Returns*: A list of output records.
+
+- Example
+#+BEGIN_SRC scheme
+(let ((outputs (sway-get-outputs)))
+  (display "output record from function sway-get-outputs:\n")
+  (pretty-print outputs))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+  (#<<sway-output> name: "HDMI-A-1" make: "Acer Technologies" model: "ED242QR A" serial: "TBDAA0023900" active: #t primary: #f scale: 1 subpixel-hinting: "unknown" transform: "normal" current-workspace: "18-development" modes: () current-mode: #<<sway-mode> picture-aspect-ratio: "none" refresh: 120192 height: 1080 width: 1920>>)
+(#<<sway-output> name: "HDMI-A-2" make: "Acer Technologies" model: "ED242QR A" serial: "TBDAA0023900" active: #t primary: #f scale: 1 subpixel-hinting: "unknown" transform: "normal" current-workspace: "19-development" modes: () current-mode: #<<sway-mode> picture-aspect-ratio: "none" refresh: 120192 height: 1080 width: 1920>>)
+#+END_SRC
+
+** sway-get-tree
+
+- *Description*: Retrieves a representation of the tree.
+- *Parameters*: None
+- *Returns*: A tree record.
+
+- Example
+#+BEGIN_SRC scheme
+(let ((tree (sway-get-tree)))
+  (display "output record from function sway-get-tree:\n")
+  (pretty-print tree))
+#+END_SRC
+
+- Output
+#+BEGIN_SRC scheme
+#<<sway-tree> id: 1 name: "root" type: "root" border: "none" current-border-width: 0 layout: "splith" orientation: "horizontal" percent: null rect: #<<sway-rect> x: 0 y: 0 width: 5760 height: 1080> window-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> deco-rect: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> geometry: #<<sway-rect> x: 0 y: 0 width: 0 height: 0> urgent: #f sticky: #f marks: #() focused: #f focus: #(574 575 7) nodes: () floating-nodes: () representation: #<unspecified> fullscreen-mode: 0 app-id: #<unspecified> pid: #<unspecified> visible: #<unspecified> shell: #<unspecified> inhibit-idle: #<unspecified> idle-inhibitors: #<unspecified> window: null window-properties: #<unspecified>>
+#+END_SRC
+
+** sway-get-marks
+
+- *Description*: Retrieves the currently set marks.
+- *Parameters*: None
+- *Returns*: A list of marks.
+
+#+BEGIN_SRC scheme
+(define (sway-get-marks)
+  "Retrieve the currently set marks."
+  (vector->list
+     (json-string->scm
+      (sway-send-query SWAY-MSG-ID-GET-MARKS ""))))
+#+END_SRC
+
+** sway-get-bars
+
+- *Description*: Retrieves the list of configured bar IDs.
+- *Parameters*: None
+- *Returns*: A list of bar IDs.
+
+#+BEGIN_SRC scheme
+(define (sway-get-bars)
+  "Retrieves the list of configured bar IDs."
+  (vector->list
+     (json-string->scm
+      (sway-send-query SWAY-MSG-ID-GET-BAR-CONFIG ""))))
+#+END_SRC
+
+** sway-get-bar-config
+
+- *Description*: Retrieves the configuration associated with the specified bar ID.
+- *Parameters*:
+  - bar-id: The ID of the bar (string).
+- *Returns*: A bar configuration record.
+
+#+BEGIN_SRC scheme
+(define (sway-get-bar-config bar-id)
+  "Retrieves the config associated with the specified bar ID."
+  (json->sway-bar-config (sway-send-query SWAY-MSG-ID-GET-BAR-CONFIG bar-id)))
+#+END_SRC
+
+** sway-get-version
+
+- *Description*: Retrieves version information about the Sway process.
+- *Parameters*: None
+- *Returns*: A version record.
+
+#+BEGIN_SRC scheme
+(define (sway-get-version)
+  "Retrieve version information about the Sway process."
+  (json->sway-version (sway-send-query SWAY-MSG-ID-GET-VERSION "")))
+#+END_SRC
+
+** sway-get-binding-modes
+
+- *Description*: Retrieves the list of binding modes currently configured.
+- *Parameters*: None
+- *Returns*: A list of binding modes.
+
+#+BEGIN_SRC scheme
+(define (sway-get-binding-modes)
+  "Retrieve the list of binding modes currently configured."
+  (vector->list
+     (json-string->scm
+      (sway-send-query SWAY-MSG-ID-GET-BINDING-MODES ""))))
+#+END_SRC
+
+** sway-get-config
+
+- *Description*: Retrieves the current Sway configuration.
+- *Parameters*: None
+- *Returns*: A configuration record.
+
+#+BEGIN_SRC scheme
+(define (sway-get-config)
+  "Retrieve the current Sway configuration."
+  (json->sway-config (sway-send-query SWAY-MSG-ID-GET-CONFIG "")))
+#+END_SRC
+
+** sway-get-binding-state
+
+- *Description*: Returns the currently active binding mode.
+- *Parameters*: None
+- *Returns*: A binding state record.
+
+#+BEGIN_SRC scheme
+(define (sway-get-binding-state)
+  "Returns the currently active binding mode."
+  (json->sway-binding-state (sway-send-query SWAY-MSG-ID-GET-BINDING-STATE "")))
+#+END_SRC
+
+** sway-get-inputs
+
+- *Description*: Retrieves a list of the input devices currently available.
+- *Parameters*: None
+- *Returns*: A list of input device records.
+
+#+BEGIN_SRC scheme
+(define (sway-get-inputs)
+  "Retrieve a list of the input devices currently available."
+  (map
+      (lambda (input)
+        (scm->sway-input input))
+      (vector->list
+      (json-string->scm
+        (sway-send-query SWAY-MSG-ID-GET-INPUTS "")))))
+#+END_SRC
+
+** sway-get-seats
+
+- *Description*: Retrieves a list of the seats currently configured.
+- *Parameters*: None
+- *Returns*: A list of seat records.
+
+#+BEGIN_SRC scheme
+(define (sway-get-seats)
+  "Retrieve a list of the seats currently configured."
+  (map
+      (lambda (seat)
+        (scm->sway-seat seat))
+      (vector->list
+      (json-string->scm
+        (sway-send-query SWAY-MSG-ID-GET-SEATS "")))))
+#+END_SRC
