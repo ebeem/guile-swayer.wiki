@@ -219,8 +219,7 @@ The =swayipc dispatcher= module provides various functions to send commands to S
 * sway-layout
 - Description: Set/unset an idle inhibitor for the view.
 - Parameters:
-  - option: =SWAY-LAYOUT-DEFAULT=, =SWAY-LAYOUT-SPLITH=, =SWAY-LAYOUT-SPLITV,
-            SWAY-LAYOUT-STACKING=, =SWAY-LAYOUT-TABBED=
+  - option: =SWAY-LAYOUT-DEFAULT=, =SWAY-LAYOUT-SPLITH=, =SWAY-LAYOUT-SPLITV, SWAY-LAYOUT-STACKING=, =SWAY-LAYOUT-TABBED=
 
 - Example
 #+BEGIN_SRC scheme
