@@ -169,7 +169,7 @@ When you subscribe to an event, it will activate all the attached hooks whenever
 - Output
 
 #+BEGIN_SRC scheme
-
+#<<sway-output-event> change: "unspecified">
 #+END_SRC
 
 *** sway-mode-hook
@@ -190,7 +190,7 @@ When you subscribe to an event, it will activate all the attached hooks whenever
 - Output
 
 #+BEGIN_SRC scheme
-
+#<<sway-mode-event> change: "Leader" pango-markup: #f>
 #+END_SRC
 
 *** sway-window-hook
@@ -254,10 +254,10 @@ When you subscribe to an event, it will activate all the attached hooks whenever
 - Output
 
 #+BEGIN_SRC scheme
-
+#<<sway-bar-config> id: "bar-0" mode: "dock" position: "top" status-command: "i3blocks" font: "monospace 10" workspace-buttons: #t workspace-min-width: 0 binding-mode-indicator: #<unspecified> verbose: #f colors: #<<sway-bar-color> background: "#323232ff" status-line: "#c6a0f6ff" separator: "#b8c0e0ff" focused-background: "#323232ff" focused-statusline: "#c6a0f6ff" focused-separator: "#b8c0e0ff" focused-workspace-text: "#c6a0f6ff" focused-workspace-background: "#323232ff" focused-workspace-border: "#323232ff" active-workspace-text: "#c6a0f6ff" active-workspace-background: "#323232ff" active-workspace-border: "#323232ff" inactive-workspace-text: "#cad3f5ff" inactive-workspace-background: "#32323200" inactive-workspace-border: "#323232ff" urgent-workspace-text: "#ed8796ff" urgent-workspace-background: "#323232ff" urgent-workspace-border: "#323232ff" binding-mode-text: "#ed8796ff" binding-mode-background: "#323232ff" binding-mode-border: "#323232ff"> gaps: #<<sway-bar-gap> top: 5 right: 5 bottom: 5 left: 5> bar-height: 0 status-padding: 1 status-edge-padding: 3>
 #+END_SRC
 
-*** sway-shutdown-hook
+*** TODO sway-shutdown-hook
 
 - *Description*: Emitted on shutdown change.
 - *Parameters*:
@@ -299,7 +299,7 @@ When you subscribe to an event, it will activate all the attached hooks whenever
 #<<sway-tick-event> first: #t paylaod: #<unspecified>>
 #+END_SRC
 
-*** sway-bar-state-update-hook
+*** TODO sway-bar-state-update-hook
 
 - *Description*: Emitted on bar state update change.
 - *Parameters*:
@@ -320,7 +320,7 @@ When you subscribe to an event, it will activate all the attached hooks whenever
 
 #+END_SRC
 
-*** sway-input-hook
+*** TODO sway-input-hook
 
 - *Description*: Emitted on input change.
 - *Parameters*:
