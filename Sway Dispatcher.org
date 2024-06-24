@@ -1,0 +1,544 @@
+The =swayipc dispatcher= module provides various functions to send commands to Sway. This module utilizes the Sway IPC protocol to send commands to Sway for different types of tasks as focusing workspaces, changing active outputs, updating monitors, and more.
+
+* sway-default-orientation
+- Description: Sets the default container layout for tiled containers.
+- Parameters: 
+  - orientation: =SWAY-ORIENTATION-HORIZONTAL=, =SWAY-ORIENTATION-VERTICAL=, =SWAY-ORIENTATION-AUTO=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-default-orientation SWAY-ORIENTATION-HORIZONTAL)
+#+END_SRC
+
+* sway-include
+- Description: Includes another configuration file from path (not scheme file).
+- Parameters:
+  - file-path: string
+
+- Example
+#+BEGIN_SRC scheme
+(sway-include "/path/to/config/file.conf")
+#+END_SRC
+
+* sway-swaybg-command
+- Description: Executes custom background command. Default is swaybg.
+- Parameters:
+  - command: string
+
+- Example
+#+BEGIN_SRC scheme
+(sway-swaybg-command "custom_bg_command")
+#+END_SRC
+
+* sway-swaynag-command
+- Description: Executes custom command for swaynag. Default is swaynag.
+- Parameters:
+  - command: string
+
+- Example
+#+BEGIN_SRC scheme
+(sway-swaynag-command "custom_nag_command")
+#+END_SRC
+
+* sway-workspace-layout
+- Description: Specifies the initial layout for new containers in an empty workspace.
+- Parameters:
+  - layout: =SWAY-LAYOUT-DEFAULT=, =SWAY-LAYOUT-STACKING=, =SWAY-LAYOUT-TABBED=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-workspace-layout SWAY-LAYOUT-TABBED)
+#+END_SRC
+
+* sway-xwayland
+- Description: Enables or disables Xwayland support, which allows X11 applications to be used.
+- Parameters:
+  - option: =SWAY-XWAYLAND-ENABLE=, =SWAY-XWAYLAND-DISABLE=, =SWAY-XWAYLAND-FORCE=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-xwayland SWAY-XWAYLAND-ENABLE)
+#+END_SRC
+
+* sway-border
+- Description: Enables or disables Xwayland support, which allows X11 applications to be used.
+- Parameters:
+  - option: =SWAY-BORDER-NONE=, =SWAY-BORDER-NORMAL=, =SWAY-BORDER-CSD=, =SWAY-BORDER-PIXEL=
+  - thickness: int
+
+- Example
+#+BEGIN_SRC scheme
+(sway-border SWAY-BORDER-NORMAL 2)
+#+END_SRC
+
+* sway-border-toggle
+- Description: Cycles through the available border styles.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-border-toggle)
+#+END_SRC
+
+* sway-exit
+- Description: Exit sway and end your Wayland session.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-exit)
+#+END_SRC
+
+* sway-floating
+- Description: Make focused view floating, non-floating, or the opposite of what it is now.
+- Parameters:
+  - layout: =SWAY-FLOATING-ENABLED=, =SWAY-FLOATING-DISABLED=, =SWAY-FLOATING-TOGGLE=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-floating SWAY-FLOATING-ENABLED)
+#+END_SRC
+
+* sway-focus-container-criteria
+- Description: Moves focus to the container that matches the specified criteria.
+- Parameters:
+  - criteria: A criteria string, use =(sway-criteria)= to build one.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-container-criteria (sway-criteria #:title "Firefox"))
+#+END_SRC
+
+* sway-focus-container
+- Description: Moves focus to the next container in the specified direction.
+- Parameters:
+  - direction: =SWAY-DIRECTION-UP=, =SWAY-DIRECTION-RIGHT=, =SWAY-DIRECTION-DOWN=, =SWAY-DIRECTION-LEFT=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-container SWAY-DIRECTION-RIGHT)
+#+END_SRC
+
+* sway-focus-container-sibling
+- Description: Moves focus to the previous or next container in the current layout.
+- Parameters:
+  - sibling: =SWAY-SIBLING-NEXT=, =SWAY-SIBLING-PREV=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-container-sibling SWAY-SIBLING-NEXT)
+#+END_SRC
+
+* sway-focus-container-child
+- Description: Moves focus to the last-focused child of the focused container.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-container-child)
+#+END_SRC
+
+* sway-focus-container-parent
+- Description: Moves focus to the last-focused parent of the focused container.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-container-parent)
+#+END_SRC
+
+* sway-focus-output-direction
+- Description: Moves focus to the next output in the specified direction.
+- Parameters:
+  - direction: =SWAY-DIRECTION-UP=, =SWAY-DIRECTION-RIGHT=, =SWAY-DIRECTION-DOWN=, =SWAY-DIRECTION-LEFT=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-output-direction SWAY-DIRECTION-UP)
+#+END_SRC
+
+* sway-focus-output-name
+- Description: Moves focus to the named output.
+- Parameters:
+  - name: string, output name
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-output-name "HDMI-A-1")
+#+END_SRC
+
+* sway-focus-container-tiling
+- Description: Sets focus to the last focused tiling container.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-container-tiling)
+#+END_SRC
+
+* sway-focus-container-floating
+- Description: Sets focus to the last focused floating container.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-container-floating)
+#+END_SRC
+
+* sway-fullscreen
+- Description: Makes focused view fullscreen, non-fullscreen, or the opposite of current.
+- Parameters:
+  - option: =SWAY-FULLSCREEN-ENABLED=, =SWAY-FULLSCREEN-DISABLED=, =SWAY-FULLSCREEN-TOGGLE=
+  - global: =#t=, =#f=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-fullscreen SWAY-FULLSCREEN-TOGGLE #:global #t)
+#+END_SRC
+
+* sway-gaps
+- Description: Changes the inner or outer gaps for either all workspaces or the current workspace.
+- Parameters:
+  - option: =SWAY-GAPS-OPTION-INNER=, =SWAY-GAPS-OPTION-OUTER=, =SWAY-GAPS-OPTION-HORIZONTAL=,
+            =SWAY-GAPS-OPTION-VERTICAL=, =SWAY-GAPS-OPTION-TOP=, =SWAY-GAPS-OPTION-RIGHT=,
+            =SWAY-GAPS-OPTION-BOTTOM=, =SWAY-GAPS-OPTION-LEFT=
+  - workspace: =SWAY-GAPS-WORKSPACE-ALL=, =SWAY-GAPS-WORKSPACE-CURRENT=, =SWAY-GAPS-WORKSPACE-SET=,
+               =SWAY-GAPS-WORKSPACE-PLUS=, =SWAY-GAPS-WORKSPACE-MINUS=, =SWAY-GAPS-WORKSPACE-TOGGLE=
+  - amount: amount of gap (number)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-gaps SWAY-GAPS-OPTION-INNER SWAY-GAPS-WORKSPACE-CURRENT 10)
+#+END_SRC
+
+* sway-inhibit-idle
+- Description: Set/unset an idle inhibitor for the view.
+- Parameters:
+  - option: =SWAY-INHIBIT-IDLE-FOCUS=, =SWAY-INHIBIT-IDLE-FULLSCREEN=, =SWAY-INHIBIT-IDLE-OPEN=,
+            =SWAY-INHIBIT-IDLE-NONE=, =SWAY-INHIBIT-IDLE-VISIBLE=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-inhibit-idle SWAY-INHIBIT-IDLE-FOCUS)
+#+END_SRC
+
+* sway-layout
+- Description: Set/unset an idle inhibitor for the view.
+- Parameters:
+  - option: =SWAY-LAYOUT-DEFAULT=, =SWAY-LAYOUT-SPLITH=, =SWAY-LAYOUT-SPLITV,
+            SWAY-LAYOUT-STACKING=, =SWAY-LAYOUT-TABBED=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-layout SWAY-LAYOUT-SPLITH)
+#+END_SRC
+
+* sway-layout-toggle
+- Description: Cycles the layout mode of the focused container though a preset list of layouts.
+- Parameters:
+  - option: =SWAY-LAYOUT-TOGGLE-ALL=, =SWAY-LAYOUT-TOGGLE-SPLIT=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-layout-toggle #:option SWAY-LAYOUT-TOGGLE-ALL)
+#+END_SRC
+
+* sway-move-container
+- Description: Moves the focused container in the direction specified.
+- Parameters:
+  - direction: =SWAY-DIRECTION-UP=, =SWAY-DIRECTION-RIGHT=, =SWAY-DIRECTION-DOWN=, =SWAY-DIRECTION-LEFT=
+  - amount: int
+
+- Example
+#+BEGIN_SRC scheme
+(sway-move-container SWAY-DIRECTION-RIGHT #:amount 50)
+#+END_SRC
+
+* sway-move-container-absolute-position
+- Description: Moves the focused container to the specified position in the workspace.
+- Parameters:
+  - x: int
+  - y: int
+
+- Example
+#+BEGIN_SRC scheme
+(sway-move-container-absolute-position 100 100)
+#+END_SRC
+
+* sway-move-container-absolute-center
+- Description: Moves the focused container to be centered on the workspace.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-move-container-absolute-center)
+#+END_SRC
+
+* sway-move-container-cursor
+- Description: Moves the focused container to be centered on the cursor.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-move-container-cursor)
+#+END_SRC
+
+* sway-move-container-to-mark
+- Description: Moves the focused container to the specified mark.
+- Parameters:
+  - mark: string
+
+- Example
+#+BEGIN_SRC scheme
+(sway-move-container-to-mark "my_mark")
+#+END_SRC
+
+* sway-move-container-to-workspace
+- Description: Moves the focused container to the workspace name
+- Parameters:
+  - workspace: =workspace name=, =SWAY-WORKSPACE-PREVIOUS=, =SWAY-WORKSPACE-NEXT=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-move-container-to-workspace SWAY-WORKSPACE-PREVIOUS)
+#+END_SRC
+
+* sway-move-container-to-output
+- Description: Moves the focused container to the output in the specified direction.
+- Parameters:
+  - direction: =SWAY-DIRECTION-UP=, =SWAY-DIRECTION-RIGHT=, =SWAY-DIRECTION-DOWN=, =SWAY-DIRECTION-LEFT=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-move-container-to-output SWAY-DIRECTION-UP)
+#+END_SRC
+
+* sway-move-container-to-scratchpad
+- Description: Moves the focused container to the scratchpad.
+- Parameters: None
+
+- Example
+#+BEGIN_SRC scheme
+(sway-move-container-to-scratchpad)
+#+END_SRC
+
+* sway-move-workspace-to-output
+- Description: Moves the focused workspace to the specified output id|name|direction.
+- Parameters:
+  - output: Output name, output id, =SWAY-OUTPUT-CURRENT=, =SWAY-OUTPUT-UP=, =SWAY-OUTPUT-RIGHT=, =SWAY-OUTPUT-DOWN=, =SWAY-OUTPUT-LEFT=.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-move-workspace-to-output "HDMI-1")
+#+END_SRC
+
+* sway-nop
+- Description: A no operation command that can be used to override default behavior.
+- Parameters:
+  - comment: Optional comment argument, ignored but logged for debugging purposes.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-nop #:comment "This does nothing")
+#+END_SRC
+
+* sway-reload
+- Description: Reloads the sway config file and applies any changes.
+- Parameters: None
+
+- Example
+#+BEGIN_SRC scheme
+(sway-reload)
+#+END_SRC
+
+* sway-rename-workspace
+- Description: Renames a workspace from old-name to new-name.
+- Parameters:
+  - old-name: Old workspace name (string).
+  - new-name: New workspace name (string).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-rename-workspace "1" "Development")
+#+END_SRC
+
+* sway-rename-current-workspace
+- Description: Renames the current workspace to new-name.
+- Parameters:
+  - new-name: New workspace name (string).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-rename-current-workspace "Development")
+#+END_SRC
+
+* sway-resize
+- Description: Resizes the currently focused container by amount, specified in pixels or percentage points.
+- Parameters:
+  - type: =SWAY-RESIZE-TYPE-SHRINK=, =SWAY-RESIZE-TYPE-GROW-WIDTH=, =SWAY-RESIZE-TYPE-GROW-HEIGHT=.
+  - amount: Number.
+  - unit: =SWAY-SIZE-UNIT-PX=, =SWAY-SIZE-UNIT-PPT= (optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-resize SWAY-RESIZE-TYPE-SHRINK 10 #:unit SWAY-SIZE-UNIT-PX)
+#+END_SRC
+
+* sway-resize-height
+- Description: Sets the height of the container to height, specified in pixels or percentage points.
+- Parameters:
+  - amount: Number.
+  - unit: =SWAY-SIZE-UNIT-PX=, =SWAY-SIZE-UNIT-PPT= (optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-resize-height 20 #:unit SWAY-SIZE-UNIT-PX)
+#+END_SRC
+
+* sway-resize-width
+- Description: Sets the width of the container to width, specified in pixels or percentage points.
+- Parameters:
+  - amount: Number.
+  - unit: =SWAY-SIZE-UNIT-PX=, =SWAY-SIZE-UNIT-PPT= (optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-resize-width 30 #:unit SWAY-SIZE-UNIT-PX)
+#+END_SRC
+
+* sway-show-scratchpad
+- Description: Shows a window from the scratchpad.
+- Parameters: None
+
+- Example
+#+BEGIN_SRC scheme
+(sway-show-scratchpad)
+#+END_SRC
+
+* sway-shortcuts-inhibitor
+- Description: Enables or disables the ability of clients to inhibit keyboard shortcuts for a view.
+- Parameters:
+  - flag: Boolean (=#t= for enable, =#f= for disable).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-shortcuts-inhibitor #t)
+#+END_SRC
+
+* sway-split-container
+- Description: Splits the current container vertically or horizontally. When none is specified, the effect of a previous split is undone.
+- Parameters:
+  - option: =SWAY-SPLIT-VERTICAL=, =SWAY-SPLIT-HORIZONTAL=, =SWAY-SPLIT-NONE=, =SWAY-SPLIT-TOGGLE=.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-split-container SWAY-SPLIT-VERTICAL)
+#+END_SRC
+
+* sway-sticky
+- Description: Sticks a floating window to the current output so that it shows up on all workspaces.
+- Parameters:
+  - flag: =SWAY-STICKY-ENABLE=, =SWAY-STICKY-DISABLE=, =SWAY-STICKY-TOGGLE=.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-sticky SWAY-STICKY-TOGGLE)
+#+END_SRC
+
+* sway-swap-container
+- Description: Swaps the position, geometry, and fullscreen status of focused container with another target container.
+- Parameters:
+  - type: =SWAY-SWAY-CONTAINER-TYPE-ID=, =SWAY-SWAY-CONTAINER-TYPE-CONTAINER-ID=, =SWAY-SWAY-CONTAINER-TYPE-MARK=.
+  - arg: Argument passed (based on selected type).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-swap-container SWAY-SWAY-CONTAINER-TYPE-ID 123)
+#+END_SRC
+
+* sway-title-format
+- Description: Sets the format of window titles.
+- Parameters:
+  - format: A string that can use some placeholders to display windows title format:
+    - =%title=: The title supplied by the window.
+    - =%app_id=: The wayland app ID (applicable to wayland windows only).
+    - =%class=: The X11 classname (applicable to xwayland windows only).
+    - =%instance=: The X11 instance (applicable to xwayland windows only).
+    - =%shell=: The protocol the window is using (typically xwayland or xdg_shell).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-title-format "%title - %app_id")
+#+END_SRC
+
+* sway-assign-to-workspace
+- Description: Assigns views matching criteria to workspace.
+- Parameters:
+  - criteria: A criteria string, use =(sway-criteria)= to build one.
+  - workspace: Workspace name.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-assign-to-workspace (sway-criteria #:title "Firefox") "2")
+#+END_SRC
+
+* sway-assign-to-output
+- Description: Assigns views matching criteria to output.
+- Parameters:
+  - criteria: A criteria string, use =(sway-criteria)= to build one.
+  - output: Output name.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-assign-to-output (sway-criteria #:title "Firefox") "HDMI-1")
+#+END_SRC
+
+* sway-bindsym
+- Description: Binds key combo to execute the sway command when pressed.
+- Parameters:
+  - key: A string that represents the key to bind.
+  - command: A string sway command to execute option receiving the key.
+  - whole-window: Affect the region in which the mouse bindings can be triggered (optional).
+  - border: Affect the region in which the mouse bindings can be triggered (optional).
+  - exclude-titlebar: Affect the region in which the mouse bindings can be triggered (optional).
+  - release: Command is executed when the key combo is released (optional).
+  - locked: Run command also when screen locking program is active (optional).
+  - to-code: The keysyms will be translated into the corresponding keycodes, making them layout independent (optional).
+  - input-device: The binding will only be executed for specified input device (optional).
+  - no-warn: Silence sway warning when overriding a keybinding (optional).
+  - no-repeat: The command will not be run repeatedly when the key is held (optional).
+  - inhibited: Keyboard shortcuts run also when inhibitor is active for the currently focused window (optional).
+  - group: Binding will only be available for specified group (optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-bindsym "Mod4+Return" "exec alacritty" #:no-warn #t)
+#+END_SRC
+
+* sway-bindcode
+- Description: For binding with key/button codes instead of key/button names.
+- Parameters:
+  - code: A string that represents the code to bind.
+  - command: A string sway command to execute option receiving the key.
+  - whole-window: Affect the region in which the mouse bindings can be triggered (optional).
+  - border: Affect the region in which the mouse bindings can be triggered (optional).
+  - exclude-titlebar: Affect the region in which the mouse bindings can be triggered (optional).
+  - release: Command is executed when the key combo is released (optional).
+  - locked: Run command also when screen locking program is active (optional).
+  - input-device: The binding will only be executed for specified input device (optional).
+  - no-warn: Silence sway warning when overriding a keybinding (optional).
+  - no-repeat: The command will not be run repeatedly when the key is held (optional).
+  - inhibited: Keyboard shortcuts run also when inhibitor is active for the currently focused window (optional).
+  - group: Binding will only be available for specified group (optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-bindcode "38" "exec alacritty" #:no-warn #t)
+#+END_SRC
+
+* sway-bindswitch
+- Description: Binds switch to execute the sway command on state changes.
+- Parameters:
+  - switch: Supported switches are lid (laptop lid) and tablet (tablet mode) switches.
+  - state: Valid values are on, off, and toggle.
+  - command: A string sway command to execute option receiving the key.
+  - locked: Run command also when screen locking program is active (optional).
+  - no-warn: Silence sway warning when overriding a keybinding (optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-bindswitch "tablet:on" "exec echo 'tablet mode enabled'")
+#+END_SRC
+
