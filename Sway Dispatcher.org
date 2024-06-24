@@ -990,7 +990,7 @@ The =swayipc dispatcher= module provides various functions to send commands to S
 #+BEGIN_SRC scheme
 (sway-popup-during-fullscreen SWAY-POPUP-TYPE-IGNORE)
 #+END_SRC
-
+*
 * sway-primary-selection
 - Description: Enable or disable the primary selection clipboard. May only be configured at launch. Default is enabled.
 - Parameters:
@@ -999,4 +999,120 @@ The =swayipc dispatcher= module provides various functions to send commands to S
 - Example
 #+BEGIN_SRC scheme
 (sway-primary-selection SWAY-PRIMARY-SELECTION-ENABLED)
+#+END_SRC
+
+* sway-show-marks
+- Description: If =show_marks= is yes, marks will be displayed in the window borders.
+- Parameters:
+    flag: =SWAY-SHOW-MARKS-YES=, =SWAY-SHOW-MARKS-NO=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-show-marks SWAY-SHOW-MARKS-YES)
+#+END_SRC
+
+* sway-opacity
+- Description: Adjusts the opacity of the window between 0 (completely transparent) and 1 (completely opaque).
+- Parameters:
+  - type: =SWAY-OPACITY-SET=, =SWAY-OPACITY-PLUS=, =SWAY-OPACITY-MINUS=
+  - value: opacity value (number) should be between 0 and 1
+
+- Example
+#+BEGIN_SRC scheme
+(sway-opacity SWAY-OPACITY-SET 0.8)
+#+END_SRC
+
+* sway-tiling-drag
+- Description: Sets whether or not tiling containers can be dragged with the mouse.
+- Parameters:
+  - flag: =SWAY-TILING-DRAG-ENABLE=, =SWAY-TILING-DRAG-DISABLE=, =SWAY-TILING-DRAG-TOGGLE=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-tiling-drag SWAY-TILING-DRAG-ENABLE)
+#+END_SRC
+
+* sway-tiling-drag-threshold
+- Description: Sets the threshold value for tiling container dragging.
+- Parameters:
+  - threshold: threshold value (number)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-tiling-drag-threshold 10)
+#+END_SRC
+
+* sway-tiling-align
+- Description: Sets the title alignment.
+- Parameters:
+  - type: =SWAY-TILING-ALIGN-LEFT=, =SWAY-TILING-ALIGN-CENTER=, =SWAY-TILING-ALIGN-RIGHT=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-tiling-align SWAY-TILING-ALIGN-CENTER)
+#+END_SRC
+
+* sway-switch-workspace-id
+- Description: Switches to the workspace with the provided ID.
+- Parameters:
+  - id: workspace id (number)
+  - auto-back-and-forth: enable/disable auto back and forth (optional)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-switch-workspace-id 2 #:auto-back-and-forth #t)
+#+END_SRC
+
+* sway-switch-workspace
+- Description: Switches to the workspace with the provided name.
+- Parameters:
+  - workspace: workspace name (string)
+  - auto-back-and-forth: enable/disable auto back and forth (optional)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-switch-workspace "Development" #:auto-back-and-forth #f)
+#+END_SRC
+
+* sway-switch-workspace-on-output
+- Description: Assigns a workspace to a specific output.
+- Parameters:
+  - workspace: workspace name (string)
+  - output: output name (string)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-switch-workspace-on-output "Development" "HDMI-1")
+#+END_SRC
+
+* sway-workspace-auto-back-and-forth
+- Description: Enables or disables auto back and forth between workspaces.
+- Parameters:
+  - option: =SWAY-WORKSPACE-AUTO-BACK-AND-FORTH-OPTION-YES=, =SWAY-WORKSPACE-AUTO-BACK-AND-FORTH-OPTION-NO=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-workspace-auto-back-and-forth SWAY-WORKSPACE-AUTO-BACK-AND-FORTH-OPTION-YES)
+#+END_SRC
+
+* sway-workspace-gaps
+- Description: Specifies the gap settings for a workspace when it is created.
+- Parameters:
+  - workspace: workspace name (string)
+  - option: =SWAY-GAPS-OPTION-INNER=, =SWAY-GAPS-OPTION-OUTER=, =SWAY-GAPS-OPTION-HORIZONTAL=, =SWAY-GAPS-OPTION-VERTICAL=, =SWAY-GAPS-OPTION-TOP=, =SWAY-GAPS-OPTION-RIGHT=, =SWAY-GAPS-OPTION-BOTTOM=, =SWAY-GAPS-OPTION-LEFT=
+  - amount: gap amount (number)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-workspace-gaps "workspace_name" SWAY-GAPS-OPTION-INNER 10)
+#+END_SRC
+
+* sway-criteria
+- Description: Generates a string with attribute/value pairs for criteria.
+- Parameters:
+  - app-id, class, con-id, con-mark, floating, id, instance, pid, shell, tiling, title, urgent, window-role, window-type, workspace
+
+- Example
+#+BEGIN_SRC scheme
+(sway-criteria #:app-id "myApp" #:class "myClass")
 #+END_SRC
