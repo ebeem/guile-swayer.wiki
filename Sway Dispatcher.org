@@ -542,3 +542,461 @@ The =swayipc dispatcher= module provides various functions to send commands to S
 (sway-bindswitch "tablet:on" "exec echo 'tablet mode enabled'")
 #+END_SRC
 
+* sway-unbindswitch
+- Description: Removes a binding for when <switch> changes to <state>.
+- Parameters:
+  - switch: Supported switches are lid (laptop lid) and tablet (tablet mode) switches.
+  - state: Valid values are =on=, =off=, and =toggle=.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-unbindswitch "lid" "on")
+#+END_SRC
+
+* sway-unbindsym
+- Description: Removes the binding for key combo that was previously bound with the given flags.
+- Parameters:
+  - key: A string that represents the key to bind
+  - whole-window: Affect the region in which the mouse bindings can be triggered (optional).
+  - border: Affect the region in which the mouse bindings can be triggered (optional).
+  - exclude-titlebar: Affect the region in which the mouse bindings can be triggered (optional).
+  - release: Command is executed when the key combo is released (optional).
+  - locked: Run command also when screen locking program is active (optional).
+  - to-code: The keysyms will be translated into the corresponding keycodes (optional).
+  - input-device: The binding will only be executed for specified input device (optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-unbindsym "Mod4+Return" #:release #t)
+#+END_SRC
+
+* sway-unbindcode
+- Description: Removes the binding for code that was previously bound with the given flags.
+- Parameters:
+  - code: A string that represents the code to bind
+  - whole-window: Affect the region in which the mouse bindings can be triggered (optional).
+  - border: Affect the region in which the mouse bindings can be triggered (optional).
+  - exclude-titlebar: Affect the region in which the mouse bindings can be triggered (optional).
+  - release: Command is executed when the key combo is released (optional).
+  - locked: Run command also when screen locking program is active (optional).
+  - input-device: The binding will only be executed for specified input device (optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-unbindcode "38" #:release #t)
+#+END_SRC
+
+* sway-unmark
+- Description: Remove identifier from the list of current marks on a window.
+- Parameters:
+  - identifier: String mark.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-unmark "my_mark")
+#+END_SRC
+
+* sway-urgent
+- Description: Using enable or disable manually sets or unsets the window's urgent state.
+- Parameters:
+  - flag: =SWAY-URGENT-ENABLE=, =SWAY-URGENT-DISABLE=, =SWAY-URGENT-ALLOW=, =SWAY-URGENT-DENY=.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-urgent SWAY-URGENT-ENABLE)
+#+END_SRC
+
+* sway-client-background
+- Description: This command is ignored and is only present for i3 compatibility.
+- Parameters:
+  - color: Color code to be used (string).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-client-background "#000000")
+#+END_SRC
+
+* sway-client-focused-color
+- Description: Configures the color of window borders and title bars of the window that has focus.
+- Parameters:
+  - border-color: Color code to be used for border (string).
+  - background-color: Color code to be used for background (string).
+  - text-color: Color code to be used for text (string).
+  - indictor-color: Color code to be used for indicator (string, optional).
+  - child-border-color: Color code to be used for child border (string, optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-client-focused-color "#ff0000" "#00ff00" "#0000ff" #:indictor-color "#ffff00")
+#+END_SRC
+
+* sway-client-focused-inactive-color
+- Description: Configures the color of window borders and title bars of the most recently focused view within a container which is not focused.
+- Parameters:
+  - border-color: Color code to be used for border (string).
+  - background-color: Color code to be used for background (string).
+  - text-color: Color code to be used for text (string).
+  - indictor-color: Color code to be used for indicator (string, optional).
+  - child-border-color: Color code to be used for child border (string, optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-client-focused-inactive-color "#ff0000" "#00ff00" "#0000ff" #:indictor-color "#ffff00")
+#+END_SRC
+
+* sway-client-focused-tab-title-color
+- Description: Configures the color of window borders and title bars of a view that has focused descendant container.
+- Parameters:
+  - border-color: Color code to be used for border (string).
+  - background-color: Color code to be used for background (string).
+  - text-color: Color code to be used for text (string).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-client-focused-tab-title-color "#ff0000" "#00ff00" "#0000ff")
+#+END_SRC
+
+* sway-client-placeholder-color
+- Description: Ignored (present for i3 compatibility).
+- Parameters:
+  - border-color: Color code to be used for border (string).
+  - background-color: Color code to be used for background (string).
+  - text-color: Color code to be used for text (string).
+  - indictor-color: Color code to be used for indicator (string, optional).
+  - child-border-color: Color code to be used for child border (string, optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-client-placeholder-color "#ff0000" "#00ff00" "#0000ff" #:indictor-color "#ffff00")
+#+END_SRC
+
+* sway-client-unfocused-color
+- Description: Configures the color of window borders and title bars of a view that does not have focus.
+- Parameters:
+  - border-color: Color code to be used for border (string).
+  - background-color: Color code to be used for background (string).
+  - text-color: Color code to be used for text (string).
+  - indictor-color: Color code to be used for indicator (string, optional).
+  - child-border-color: Color code to be used for child border (string, optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-client-unfocused-color "#ff0000" "#00ff00" "#0000ff" #:indictor-color "#ffff00")
+#+END_SRC
+
+* sway-client-urgent-color
+- Description: Configures the color of window borders and title bars of a view with an urgency hint.
+- Parameters:
+  - border-color: Color code to be used for border (string).
+  - background-color: Color code to be used for background (string).
+  - text-color: Color code to be used for text (string).
+  - indictor-color: Color code to be used for indicator (string, optional).
+  - child-border-color: Color code to be used for child border (string, optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-client-urgent-color "#ff0000" "#00ff00" "#0000ff" #:indictor-color "#ffff00")
+#+END_SRC
+
+* sway-default-border-style
+- Description: Set default border style for new tiled windows.
+- Parameters:
+  - type: =SWAY-BORDER-STYLE-NONE=, =SWAY-BORDER-STYLE-NORMAL=, =SWAY-BORDER-STYLE-PIXEL=
+  - n: Units in case pixel is chosen (number, optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-default-border-style SWAY-BORDER-STYLE-PIXEL #:n 2)
+#+END_SRC
+
+* sway-default-floating-border-style
+- Description: Set default border style for new floating windows.
+- Parameters:
+  - type: Border style (string).
+  - n: Units in case pixel is chosen (number, optional).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-default-floating-border-style SWAY-BORDER-STYLE-PIXEL #:n 2)
+#+END_SRC
+
+* sway-exec
+- Description: Executes shell command with sh.
+- Parameters:
+  - command: Command to be executed (string).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-exec "echo 'Hello, world!'")
+#+END_SRC
+
+* sway-exec-always
+- Description: Like exec, but the shell command will be executed again after reload.
+- Parameters:
+  - command: Command to be executed (string).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-exec-always "echo 'Hello, world!'")
+#+END_SRC
+
+* sway-floating-maximum-size
+- Description: Specifies the maximum size of floating windows.
+- Parameters:
+  - width: Target size width (number).
+  - height: Target size height (number).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-floating-maximum-size 800 600)
+#+END_SRC
+
+* sway-floating-minimum-size
+- Description: Specifies the minimum size of floating windows.
+- Parameters:
+  - width: Target size width (number).
+  - height: Target size height (number).
+
+- Example
+#+BEGIN_SRC scheme
+(sway-floating-minimum-size 200 150)
+#+END_SRC
+
+* sway-floating-modifier
+- Description: When the modifier key is held down, you may hold left click to move windows, and right click to resize them.
+- Parameters:
+  - modifier: The modifier key (string).
+  - type: =SWAY-FLOATING-MODIFIER-TYPE-NORMAL=, =SWAY-FLOATING-MODIFIER-TYPE-INVERSE=.
+
+- Example
+#+BEGIN_SRC scheme
+(sway-floating-modifier "Mod4" SWAY-FLOATING-MODIFIER-TYPE-NORMAL)
+#+END_SRC
+
+* sway-focus-follow-mouse
+- Description: If set to yes, moving your mouse over a window will focus that window. If set to always, the window under the cursor will always be focused, even after switching between workspaces.
+- Parameters: 
+  - flag: =SWAY-FOCUS-FOLLOW-MOUSE-FLAG-YES=, =SWAY-FOCUS-FOLLOW-MOUSE-FLAG-NO=, =SWAY-FOCUS-FOLLOW-MOUSE-FLAG-ALWAYS=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-follow-mouse SWAY-FOCUS-FOLLOW-MOUSE-FLAG-YES)
+#+END_SRC
+
+* sway-focus-on-window-activation
+- Description: This option determines what to do when a client requests window activation.
+- Parameters:
+  - flag: =SWAY-FOCUS-ON-WINDOW-ACTIVATION-FLAG-SMART=, =SWAY-FOCUS-ON-WINDOW-ACTIVATION-FLAG-URGENT=, =SWAY-FOCUS-ON-WINDOW-ACTIVATION-FLAG-FOCUS=, =SWAY-FOCUS-ON-WINDOW-ACTIVATION-FLAG-NONE=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-on-window-activation SWAY-FOCUS-ON-WINDOW-ACTIVATION-FLAG-FOCUS)
+#+END_SRC
+
+* sway-focus-wrapping
+- Description: Determines what to do when a client requests window activation.
+- Parameters:
+  - flag: =SWAY-FOCUS-WRAPPING-FLAG-YES=, =SWAY-FOCUS-WRAPPING-FLAG-NO=, =SWAY-FOCUS-WRAPPING-FLAG-FORCE=, =SWAY-FOCUS-WRAPPING-FLAG-WORKSPACE=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-focus-wrapping SWAY-FOCUS-WRAPPING-FLAG-FORCE)
+#+END_SRC
+
+* sway-font
+- Description: Sets font to use for the title bars. To enable support for pango markup, preface the font name with pango:
+- Parameters:
+  - font: font name (str)
+  - pango: whether to use pango or not (boolean)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-font "Iosevka ss14" #:pango #t)
+#+END_SRC
+
+* sway-force-display-urgency-hint
+- Description: If an application on another workspace sets an urgency hint.
+- Parameters:
+  - timeout: urgency timeout (number)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-force-display-urgency-hint 5)
+#+END_SRC
+
+* sway-titlebar-border-thickness
+- Description: Thickness of the titlebar border in pixels.
+- Parameters:
+  - thickness: thickness of border (number)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-titlebar-border-thickness 2)
+#+END_SRC
+
+* sway-titlebar-padding
+- Description: Padding of the text in the titlebar.
+- Parameters:
+  - horizontal: horizontal padding (number)
+  - vertical: vertical padding (number)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-titlebar-padding 5 10)
+#+END_SRC
+
+* sway-for-window
+- Description: Whenever a window that matches criteria appears, run list of commands.
+- Parameters:
+  - criteria: a criteria string, use (sway-criteria) to build one
+  - command: list of commands to execute (string)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-for-window (sway-criteria #:title "Firefox") "focus")
+#+END_SRC
+
+* sway-default-gaps
+- Description: Sets default amount of pixels of inner or outer gap.
+- Parameters:
+  - option: =SWAY-GAPS-OPTION-INNER=, =SWAY-GAPS-OPTION-OUTER=, =SWAY-GAPS-OPTION-HORIZONTAL=, =SWAY-GAPS-OPTION-VERTICAL=, =SWAY-GAPS-OPTION-TOP=, =SWAY-GAPS-OPTION-RIGHT=, =SWAY-GAPS-OPTION-BOTTOM=, =SWAY-GAPS-OPTION-LEFT=
+  - amount: amount of gap (number)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-default-gaps SWAY-GAPS-OPTION-INNER 10)
+#+END_SRC
+
+* sway-hide-edge-borders
+- Description: Hides window borders adjacent to the screen edges.
+- Parameters:
+  - type: =SWAY-EDGE-BORDER-TYPE-NONE=, =SWAY-EDGE-BORDER-TYPE-VERTICAL=, =SWAY-EDGE-BORDER-TYPE-HORIZONTAL=, =SWAY-EDGE-BORDER-TYPE-BOTH=, =SWAY-EDGE-BORDER-TYPE-SMART=, =SWAY-EDGE-BORDER-TYPE-SMART-NO-GAPS=
+  - i3: enables i3-compatible behavior to hide the title bar on tabbed and stacked containers with one child
+
+- Example
+#+BEGIN_SRC scheme
+(sway-hide-edge-borders SWAY-EDGE-BORDER-TYPE-NONE #:i3 #t)
+#+END_SRC
+
+* sway-input
+- Description: For details on input subcommands, see sway-input(5).
+- Parameters:
+  - device: the name of the target device
+  - subcommands: list of commands to execute (string)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-input "pointer-1" "map_to_output eDP-1")
+#+END_SRC
+
+* sway-seat
+- Description: For details on input subcommands, see sway-input(5).
+- Parameters:
+  - seat: the name of the seat device
+  - subcommands: list of commands to execute (string)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-seat "seat0" "focus_follows_mouse yes")
+#+END_SRC
+
+* sway-kill
+- Description: Kills (closes) the currently focused container and all of its children.
+- Parameters: None
+
+- Example
+#+BEGIN_SRC scheme
+(sway-kill)
+#+END_SRC
+
+* sway-smart-borders
+- Description: If smart_borders are on, borders will only be enabled if the workspace has more than one visible child.
+- Parameters:
+  - flag: =SWAY-SMART-BORDERS-ON=, =SWAY-SMART-BORDERS-OFF=, =SWAY-SMART-BORDERS-NO-GAPS=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-smart-borders SWAY-SMART-BORDERS-ON)
+#+END_SRC
+
+* sway-smart-gaps
+- Description: If smart_gaps are on, gaps will only be enabled if a workspace has more than one child.
+- Parameters:
+  - flag: =SWAY-SMART-GAPS-ON=, =SWAY-SMART-GAPS-OFF=, =SWAY-SMART-GAPS-TOGGLE=, =SWAY-SMART-GAPS-INVERSE-OUTER=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-smart-gaps SWAY-SMART-GAPS-TOGGLE)
+#+END_SRC
+
+* sway-mode
+- Description: Switches to the specified mode. The default mode is default.
+- Parameters:
+  - mode: name of the mode (str)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-mode "resize")
+#+END_SRC
+
+* sway-mode-subcommand
+- Description: The only valid mode-subcommands are bindsym, bindcode, bindswitch, and set.
+- Parameters:
+  - mode: name of the mode (str)
+  - subcommand: list of subcommands (str)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-mode-subcommand "resize" "bindsym --release Return exec terminal")
+#+END_SRC
+
+* sway-mouse-warping
+- Description: If output is specified, the mouse will be moved to new outputs as you move focus between them. If container is specified, the mouse will be moved to the middle of the container on switch.
+- Parameters:
+  - mode: =SWAY-MOUSE-WARPING-OUTPUT=, =SWAY-MOUSE-WARPING-CONTAINER=, =SWAY-MOUSE-WARPING-NONE=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-mouse-warping SWAY-MOUSE-WARPING-CONTAINER)
+#+END_SRC
+
+* sway-no-focus
+- Description: Prevents windows matching <criteria> from being focused automatically when they're created.
+- Parameters:
+  - criteria: a criteria string, use =(sway-criteria)= to build one
+
+- Example
+#+BEGIN_SRC scheme
+(sway-no-focus (sway-criteria #:title "Firefox"))
+#+END_SRC
+
+* sway-output
+- Description: For details on output subcommands, see sway-output(5).
+- Parameters:
+  - output: name of the output (str)
+  - subcommand: list of subcommands (str)
+
+- Example
+#+BEGIN_SRC scheme
+(sway-output "HDMI-A-1" "command")
+#+END_SRC
+
+* sway-popup-during-fullscreen
+- Description: Determines what to do when a fullscreen view opens a dialog.
+- Parameters:
+  - type: =SWAY-POPUP-TYPE-OUTPUTSMART=, =SWAY-POPUP-TYPE-IGNORE=, =SWAY-POPUP-TYPE-LEAVE-FULLSCREEN=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-popup-during-fullscreen SWAY-POPUP-TYPE-IGNORE)
+#+END_SRC
+
+* sway-primary-selection
+- Description: Enable or disable the primary selection clipboard. May only be configured at launch. Default is enabled.
+- Parameters:
+  - type: =SWAY-PRIMARY-SELECTION-ENABLED=, =SWAY-PRIMARY-SELECTION-DISABLED=
+
+- Example
+#+BEGIN_SRC scheme
+(sway-primary-selection SWAY-PRIMARY-SELECTION-ENABLED)
+#+END_SRC
