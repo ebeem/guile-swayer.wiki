@@ -1,4 +1,4 @@
-The =swayipc dispatcher= module provides various functions to send commands to Sway. This module utilizes the Sway IPC protocol to send commands to Sway for different types of tasks as focusing workspaces, changing active outputs, updating monitors, and more.
+The =swayipc dispatcher= module offers a range of functions designed for sending commands to Sway. This module leverages the Sway IPC protocol to facilitate tasks such as focusing workspaces, switching active outputs, updating monitors, and performing other operations.
 
 * sway-default-orientation
 - Description: Sets the default container layout for tiled containers.

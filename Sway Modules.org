@@ -1,0 +1,139 @@
+The =swayipc info= module provides various functions to retrieve information from Sway. This module utilizes the Sway IPC protocol to query Sway for different types of information such as workspaces, outputs, tree structure, and more.
+
+
+* Auto Reload
+
+The auto-reload module is designed to automatically reload Sway configuration when changes are detected in specified directories. This module leverages the Sway IPC protocol for reloading and uses inotify for monitoring file system events. The key functions are:
+
+    - =auto-reload-configure=: Configures the directories to watch for changes.
+    - =auto-reload-init=: Initiates the monitoring of the specified directories and reloads the Sway configuration upon detecting changes.
+
+Here's an example of how to use this module:
+
+#+BEGIN_SRC scheme
+  ;; NOTE: use the full path for your home, don't use tilde (~)
+  ;; you may use env variable HOME and string append to get reference to your home.
+  (auto-reload-configure #:directories '("/home/ebeem/.config/sway/"))
+  (auto-reload-init)
+#+END_SRC
+
+* General
+The =general= module is designed to simplify and manage the definition of keybindings and submaps within the Sway window manager. It offers a structured approach to configure and dynamically handle keybindings and submaps.
+
+- Keybinding Management:
+
+    - =general-define-key=: Assigns specific key chords to commands or submaps.
+    - =general-define-keys=: Assigns multiple key chords and commands to a submap, with optional prefixes.
+
+- Configuration:
+
+    - =general-configure=: Configures the keybinding translator function.
+    - =general-init=: Initializes the module, sets up event hooks for handling Sway binding events and received commands.
+
+#+BEGIN_SRC scheme
+  (general-configure)
+  (general-init)
+
+  (general-define-keys
+   ;; #:prefix "s-spc" #:wk "Leader"			;; can be done when module kbd is enabled
+   #:prefix "mod4+Space" #:wk "Leader"
+   `("o" (exec "rofi -show drun"))
+   `("g" (sway-mode "default") #:wk "abort")
+
+   ;; rofi keymap
+   `(general-define-keys
+     #:prefix "r" #:wk "Rofi"
+     ("p" (exec "~/.config/rofi/bin/password-manager"))
+     ("m" (exec "rofi-mount"))
+     ("u" (exec "rofi-unmount"))
+     ("w" (exec ".config/rofi/bin/wifi"))
+     ("b" (exec "~/.config/rofi/bin/bluetooth"))
+     ("f" (exec "~/.config/rofi/bin/finder"))
+     ("k" (exec "~/.config/rofi/bin/keyboard-layout"))
+     ("P" (exec "~/.config/rofi/bin/powermenu"))
+     ("s" (exec "~/.config/rofi/bin/sound-input"))
+     ("S" (exec "~/.config/rofi/bin/sound-output")))
+
+   ;; window management
+   `(general-define-keys
+     #:prefix "w" #:wk "Window"
+     ("v" (sway-layout SWAY-LAYOUT-SPLITV))
+     ("h" (sway-layout SWAY-LAYOUT-SPLITH))
+     ("f" (sway-fullscreen SWAY-FULLSCREEN-TOGGLE))
+     ("d" (sway-layout SWAY-LAYOUT-DEFAULT))
+     ("t" (sway-layout SWAY-LAYOUT-TABBED))))
+#+END_SRC
+
+* KBD
+The =kbd= module is a layer that translates emacs like keybindings into compatible =sway= keybindings. It allows users to add their own translations to a hashtable accessible from the =kbd= module. This module works very well with =general= since it accepts a translation procedure which is offered by =kbd=.
+
+- Translations Management:
+
+    - =kbd-define-modsym=: Defines a modifier key translation from emacs like keybindings to sway compatible ones.
+    - =kbd-define-keysym=: Defines a key translation from emacs like keybindings to sway compatible ones.
+
+- Configuration:
+
+    - =kbd-init=: Initializes the module, sets up initial modifier and key translations.
+
+#+BEGIN_SRC scheme
+  ;; init kbd
+  (kbd-init)
+
+  ;; pass kbd-translate to general to enable translations
+  ;; this allows adding keybindings like "s-SPC f"
+  ;; which will be translated into "mod4+space f"
+  (general-configure #:keybinding-translator kbd-translate)
+  (general-init)
+#+END_SRC
+
+* Which Key
+The =which-key= module is an emacs like package that helps users discover available keybindings and commands interactively. When you start a key sequence, =which-key= will display a popup with all possible completions, making it easier to learn and remember keybindings without having to refer to documentation frequently.
+
+Note: This works better with =general= as it uses the =#:wk= parameter in keybindings which describes the which key function.
+
+- Configuration:
+
+    - =which-key-configure=: configures the idle delay before showing which key.
+    - =kbd-init=: Initializes the module, sets up a hook for changing submap modes.
+
+- Hooks:
+    - =which-key-display-keybindings-hook=: a hook that's called when =which-key= should be displayed.
+    - =which-key-hide-keybindings-hook=: a hook that's called when =which-key= should be hidden.
+
+#+BEGIN_SRC scheme
+  ;; show rofi message which-key
+  (define (show-rofi-message msg)
+    (hide-rofi-message)
+    (display (format #f "rofi -e \"~a\"" msg))
+    (system (format #f "rofi -e \"~a\"" msg)))
+
+  ;; hide rofi message which-key
+  (define (hide-rofi-message)
+    (system "pkill -f '.*rofi -e.*'"))
+
+  ;; hide which-ui function (will be hooked to which-key-display-keybindings-hook)
+  ;; this simple show will display which key on guile display (e.g. repl/terminal)
+  ;; and also call show-rofi-message to show which key using rofi (if it's installed)
+  (define (show-which-key submap bindings)
+    (format #t "Displaying Submap ~a Bindings:\n" submap)
+    (let ((message ""))
+      (for-each
+       (lambda (ls)
+         (let ((nmsg (format #f "    - ~a -> ~a\n" (list-ref ls 1) (list-ref ls 3))))
+          (display nmsg)
+          (set! message (string-append message nmsg))))
+       bindings)
+      (show-rofi-message message)))
+
+  ;; hide which-ui function (will be hooked to which-key-hide-keybindings-hook)
+  (define (hide-which-key submap)
+    ;; hide your which-key viewer (rofi, eww, etc.)
+    (format #t "Hiding Submap Bindings:\n")
+    (hide-rofi-message))
+
+  ;; adding hooks to display and hide which-key ui
+  (add-hook! which-key-display-keybindings-hook show-which-key)
+  (add-hook! which-key-hide-keybindings-hook hide-which-key)
+#+END_SRC
+
