@@ -1,4 +1,4 @@
-The =swayipc info= module provides various functions to retrieve information from Sway. This module utilizes the Sway IPC protocol to query Sway for different types of information such as workspaces, outputs, tree structure, and more.
+The =swayipc= modules offer a range of functions to extend and modify Sway's behavior. The primary goal of swayipc is to provide an interface for easily controlling Sway, with modules serving as configurable features that are simple to set up and use. This project aims to include as many Sway modules as necessary, allowing users to customize and integrate them into their configurations effortlessly.
 
 
 * Auto Reload
@@ -95,7 +95,7 @@ Note: This works better with =general= as it uses the =#:wk= parameter in keybin
 - Configuration:
 
     - =which-key-configure=: configures the idle delay before showing which key.
-    - =kbd-init=: Initializes the module, sets up a hook for changing submap modes.
+    - =which-key-init=: Initializes the module, sets up a hook for changing submap modes.
 
 - Hooks:
     - =which-key-display-keybindings-hook=: a hook that's called when =which-key= should be displayed.
@@ -135,5 +135,49 @@ Note: This works better with =general= as it uses the =#:wk= parameter in keybin
   ;; adding hooks to display and hide which-key ui
   (add-hook! which-key-display-keybindings-hook show-which-key)
   (add-hook! which-key-hide-keybindings-hook hide-which-key)
+#+END_SRC
+
+* Workspace Grid
+The =workspace-gird= module provides a way to organize your workspaces in a grid layout, making it easier to manage multiple workspaces efficiently. 
+
+Note: Names of workspaces count should be equal to =rows= x =columns=
+Note: You have to assign keybindings to the exposed functions of this module to make good use of it.
+
+- Configuration:
+
+    - =workspace-gird-configure=: configures the number of rows and columns and the names of workspaces.
+    - =workspace-gird-init=: Initializes the module, validates the configuration.
+
+- Exposed Function:
+    - =workspace-grid-switch-workspace-up=: switches workspace to the workspace in the direction up.
+    - =workspace-grid-switch-workspace-right=: switches workspace to the workspace in the direction right.
+    - =workspace-grid-switch-workspace-down=: switches workspace to the workspace in the direction down.
+    - =workspace-grid-switch-workspace-left=: switches workspace to the workspace in the direction left.
+    - =workspace-grid-move-container-to-workspace-up=: moves current window to the workspace in the direction up.
+    - =workspace-grid-move-container-to-workspace-right=: moves current window workspace to the workspace in the direction right.
+    - =workspace-grid-move-container-to-workspace-down=: moves current window workspace to the workspace in the direction down.
+    - =workspace-grid-move-container-to-workspace-left=: moves current window workspace to the workspace in the direction left.
+
+#+BEGIN_SRC scheme
+  (workspace-grid-configure #:rows 2 #:columns 2 #:workspaces
+                            '(("ws-o1-1" "ws-o1-2" "ws-o1-3" "ws-o1-4")  	;; output-1 workspaces
+                              ("ws-o2-1" "ws-o2-2" "ws-o2-3" "ws-o2-4")))	;; output-2 workspaces
+  (workspace-grid-init)
+#+END_SRC
+
+* Workspace Groups
+The =workspace-group= module organizes workspaces in groups/activities/tasks such that switching to a workspace will automatically switch to the other workspaces configured. For example, =communication= group has workspace =whatsapp= on =output#1= and =irc= on =output#2=. Having =workspace-grid= configured to sync these workspaces will automatically switch to workspace =whatsapp= when =irc= is focused and vise versa.
+
+- Configuration:
+
+    - =workspace-group-configure=: configures the outputs and their synced workspaces.
+    - =workspace-group-init=: Initializes the module, sets up hook on workspace changed.
+
+#+BEGIN_SRC scheme
+  (workspace-groups-configure
+    #:outputs '("DP-1" "DP-2")
+    #:groups '(("dp-1-browsing" "dp-2-browsing")
+               ("dp-1-programming" "dp-2-programming")))
+  (workspace-groups-init)
 #+END_SRC
 
