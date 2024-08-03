@@ -1,5 +1,25 @@
 The =swayipc dispatcher= module offers a range of functions designed for sending commands to Sway. This module leverages the Sway IPC protocol to facilitate tasks such as focusing workspaces, switching active outputs, updating monitors, and performing other operations.
 
+Note: Ensure that you open a sway socket connection before sending any queries or commands to sway by calling the function =sway-connect-sockets!= immediately after the imports so the socket becomes available to the rest of expressions.
+
+#+BEGIN_SRC scheme
+  (use-modules (oop goops)
+               (srfi srfi-18)
+               (modules workspace-groups)
+               (modules workspace-grid)
+               (ice-9 pretty-print)
+               (swayipc connection)
+               (swayipc records)
+               (swayipc info)
+               (swayipc events)
+               (swayipc dispatcher))
+
+    (sway-connect-sockets!)
+
+    ;; your code here
+    (sway-default-orientation SWAY-ORIENTATION-HORIZONTAL)
+#+END_SRC
+
 * sway-default-orientation
 - Description: Sets the default container layout for tiled containers.
 - Parameters: 
@@ -366,13 +386,14 @@ The =swayipc dispatcher= module offers a range of functions designed for sending
 * sway-resize
 - Description: Resizes the currently focused container by amount, specified in pixels or percentage points.
 - Parameters:
-  - type: =SWAY-RESIZE-TYPE-SHRINK=, =SWAY-RESIZE-TYPE-GROW-WIDTH=, =SWAY-RESIZE-TYPE-GROW-HEIGHT=.
+  - type: =SWAY-RESIZE-TYPE-SHRINK=, =SWAY-RESIZE-TYPE-GROW=
+  - direction: =SWAY-RESIZE-DIRECTION-HEIGHT=, =SWAY-RESIZE-DIRECTION-WIDTH=
   - amount: Number.
   - unit: =SWAY-SIZE-UNIT-PX=, =SWAY-SIZE-UNIT-PPT= (optional).
 
 - Example
 #+BEGIN_SRC scheme
-(sway-resize SWAY-RESIZE-TYPE-SHRINK 10 #:unit SWAY-SIZE-UNIT-PX)
+(sway-resize SWAY-RESIZE-TYPE-SHRINK SWAY-RESIZE-DIRECTION-WIDTH 50 #:unit SWAY-SIZE-UNIT-PX)
 #+END_SRC
 
 * sway-resize-height
