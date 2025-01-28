@@ -5,14 +5,14 @@ Note: Ensure that you open a sway socket connection before sending any queries o
 #+BEGIN_SRC scheme
   (use-modules (oop goops)
                (srfi srfi-18)
-               (modules workspace-groups)
-               (modules workspace-grid)
+               (guile-swayer modules workspace-groups)
+               (guile-swayer modules workspace-grid)
                (ice-9 pretty-print)
-               (swayipc connection)
-               (swayipc records)
-               (swayipc info)
-               (swayipc events)
-               (swayipc dispatcher))
+               (guile-swayer swayipc connection)
+               (guile-swayer swayipc records)
+               (guile-swayer swayipc info)
+               (guile-swayer swayipc events)
+               (guile-swayer swayipc dispatcher))
 
     (sway-connect-sockets!)
 
