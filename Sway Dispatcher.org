@@ -1028,8 +1028,18 @@ Note: Ensure that you open a sway socket connection before sending any queries o
     - subcommand: list of subcommands in case the to add to the output, refer to sway-output manual page (str)
 
 - Example
+
 #+BEGIN_SRC scheme
 (sway-output "HDMI-A-1" "command")
+#+END_SRC
+
+#+BEGIN_SRC scheme
+  (sway-output "HDMI-A-1"
+               #:position '(0 0)
+               #:resolution '(1920 1080)
+               #:refresh-rate 120
+               #:scale 1
+               #:background "~/.wallpapers/fixed/flat-16.png")
 #+END_SRC
 
 * sway-popup-during-fullscreen
