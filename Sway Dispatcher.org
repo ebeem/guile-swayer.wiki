@@ -992,9 +992,40 @@ Note: Ensure that you open a sway socket connection before sending any queries o
 
 * sway-output
 - Description: For details on output subcommands, see sway-output(5).
-- Parameters:
-  - output: name of the output (str)
-  - subcommand: list of subcommands (str)
+  parameters:
+    - output: name of the output (str)
+    - position: Places the specified output at the specific position in the global coordinate space (list x, y)
+    - resolution: width and height (in pixels) configured for the display.
+	- refresh-rate: the refresh rate of the display
+    - output: name of the output (str)
+    - scale: scales the specified output by the a scale factor (float)
+    - scale-filter: indicates how to scale application buffers
+                    value can be =SWAY-OUTPUT-SCALE-FILTER-LINEAR=,
+					=SWAY-OUTPUT-SCALE-FILTER-NEAREST=, =SWAY-OUTPUT-SCALE-FILTER-SMART=
+    - subpixel: manually sets the subpixel hinting
+                value can be =SWAY-OUTPUT-SUBPIXEL-RGB=, =SWAY-OUTPUT-SUBPIXEL-BGR=
+				=SWAY-OUTPUT-SUBPIXEL-VRGB=, =SWAY-OUTPUT-SUBPIXEL-VBGR=
+				=SWAY-OUTPUT-SUBPIXEL-NONE=
+    - background: sets the wallpaper
+	- background-mode: the way wallpaper is scaled
+					   values can be =SWAY-OUTPUT-BACKGROUND-MODE-STRETCH=, =SWAY-OUTPUT-BACKGROUND-MODE-FILL=,
+					   =SWAY-OUTPUT-BACKGROUND-MODE-FIT=, =SWAY-OUTPUT-BACKGROUND-MODE-CENTER=,
+					   =SWAY-OUTPUT-BACKGROUND-MODE-TILE=
+	- background-color: the color of the background in case the wallpaper is not visible (string)
+    - transform-rotation: sets the background transform to a given direction value
+                           values can be =SWAY-OUTPUT-TRANSFORM-ROTATION-NORAML=, =SWAY-OUTPUT-TRANSFORM-ROTATION-90=,
+						   =SWAY-OUTPUT-TRANSFORM-ROTATION-180=, =SWAY-OUTPUT-TRANSFORM-ROTATION-270=,
+						   =SWAY-OUTPUT-TRANSFORM-ROTATION-FLIPPED=, =SWAY-OUTPUT-TRANSFORM-ROTATION-FLIPPED-90=,
+						   =SWAY-OUTPUT-TRANSFORM-ROTATION-FLIPPED-180=, =SWAY-OUTPUT-TRANSFORM-ROTATION-FLIPPED-270=.
+    - transform-direction: sets the background transform direction to a given direction value
+                           values can be =SWAY-OUTPUT-TRANSFORM-DIRECTION-CLOCKWISE=, =SWAY-OUTPUT-TRANSFORM-DIRECTION-ANTICLOCKWISE=.
+    - enable: enables or disables output and lose its workspace and windows (bool)
+    - power: turns on or off output but keeps its workspace and windows (bool)
+    - max-render-time: milliseconds before the next display refresh (int)
+    - adaptive-sync: allows clients to submit frames without waiting for refresh (bool)
+    - render-bit-depth: Controls the maximum color channel bit depth  at  which  frames  are (6|8|10)
+    - allow-tearing: allows screen tearing as a result of immediate page flips (bool)
+    - subcommand: list of subcommands in case the to add to the output, refer to sway-output manual page (str)
 
 - Example
 #+BEGIN_SRC scheme
